@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>itBDAi — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- Login Section -->
+    <div id="admin-login" class="admin-login">
+        <div class="login-card">
+            <div class="header-logo" style="margin-bottom: 2rem;">
+                <svg viewBox="0 0 120 120" class="logo-svg-header">
+                    <defs>
+                        <linearGradient id="barGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d4aa" />
+                            <stop offset="100%" style="stop-color:#00b4d8" />
+                        </linearGradient>
+                        <linearGradient id="swooshGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00b4d8" />
+                            <stop offset="100%" style="stop-color:#00d4aa" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="28" y="65" width="10" height="25" rx="3" fill="url(#barGrad2)" opacity="0.6" />
+                    <rect x="42" y="50" width="10" height="40" rx="3" fill="url(#barGrad2)" opacity="0.75" />
+                    <rect x="56" y="35" width="10" height="55" rx="3" fill="url(#barGrad2)" opacity="0.9" />
+                    <rect x="70" y="20" width="10" height="70" rx="3" fill="url(#barGrad2)" />
+                    <path d="M20 75 Q40 15, 90 30 Q75 45, 85 70" stroke="url(#swooshGrad2)" stroke-width="3" fill="none"
+                        stroke-linecap="round" />
+                </svg>
+                <div class="login-title">Admin Panel</div>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="login-email" class="text-input" placeholder="admin@itbdai.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="login-password" class="text-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" id="btn-login" style="margin-top: 2rem;">
+                    <span class="btn-text">SIGN IN</span>
+                    <div class="btn-loader hidden">
+                        <div class="spinner"></div><span>Authenticating...</span>
+                    </div>
+                </button>
+            </form>
+            <div id="login-error" class="login-error hidden">Invalid credentials.</div>
+        </div>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <div id="admin-dashboard" class="admin-dashboard hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">itBDAi Admin</div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="overview">
+                    <span class="nav-icon">📊</span> Overview
+                </button>
+                <button class="nav-item" data-target="subscription">
+                    <span class="nav-icon">💎</span> Subscriptions
+                </button>
+                <button class="nav-item" data-target="wallet">
+                    <span class="nav-icon">💰</span> Wallet
+                </button>
+                <button class="nav-item" data-target="payment-proof">
+                    <span class="nav-icon">🧾</span> Payment Proof <span class="badge" id="proof-badge">5</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-item logout" id="btn-logout">
+                    <span class="nav-icon">🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <input type="text" class="text-input" placeholder="Search users, transactions...">
+                </div>
+                <div class="header-profile">
+                    <span class="admin-name">Parvej</span>
+                    <div class="admin-avatar">P</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Views -->
+            <div class="views-container">
+                <!-- Overview View -->
+                <section id="view-overview" class="admin-view active">
+                    <h1 class="view-title">Dashboard Overview</h1>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon users">👥</div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Users</span>
+                                <span class="stat-value" id="stat-total-users">0</span>
+                                <span class="stat-change positive">Active Community</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon subs">💎</div>
+                            <div class="stat-details">
+                                <span class="stat-label">Active Subs</span>
+                                <span class="stat-value" id="stat-active-subs">0</span>
+                                <span class="stat-change positive">Premium Members</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon revenue">💵</div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Revenue</span>
+                                <span class="stat-value" id="stat-total-revenue">$0</span>
+                                <span class="stat-change positive">All Time</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pending">⏳</div>
+                            <div class="stat-details">
+                                <span class="stat-label">Pending Proofs</span>
+                                <span class="stat-value" id="stat-pending-proofs">0</span>
+                                <span class="stat-change warning">Needs Review</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-panel" style="margin-top: 2rem;">
+                        <h2 class="panel-title">Recent Activity (Last 5 Payments)</h2>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Telegram</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-activity-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Subscription View -->
+                <section id="view-subscription" class="admin-view">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h1 class="view-title" style="margin-bottom: 0;">Manage Subscriptions</h1>
+                        <button class="btn-primary" id="btn-open-plan-modal"
+                            style="width: auto; padding: 0.6rem 1.5rem; margin-top: 0;">+ Create Plan</button>
+                    </div>
+
+                    <div class="plans-grid" id="plans-container">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </section>
+
+                <!-- Wallet View -->
+                <section id="view-wallet" class="admin-view">
+                    <h1 class="view-title">Wallet & Finance</h1>
+
+                    <div class="wallet-balance-card">
+                        <div class="wallet-info">
+                            <span class="wallet-label">Platform Holding</span>
+                            <span class="wallet-amount" id="stat-wallet-balance">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="content-panel" style="margin-top: 2rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 class="panel-title" style="margin-bottom: 0;">Manage Wallet Accounts</h2>
+                            <button class="btn-primary" id="btn-open-wallet-modal"
+                                style="width: auto; padding: 0.6rem 1.5rem; margin-top: 0;">+ Add Account</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Method</th>
+                                        <th>Account / Number</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wallet-methods-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Payment Proof View -->
+                <section id="view-payment-proof" class="admin-view">
+                    <h1 class="view-title">Payment Proof Reviews</h1>
+
+                    <div class="content-panel">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User Details</th>
+                                        <th>Plan Requested</th>
+                                        <th>Transaction / Sender Data</th>
+                                        <th>Proof Image</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="proof-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Modal for Proofs -->
+    <div id="image-modal" class="modal-overlay hidden" style="z-index: 9999;">
+        <div class="modal-card" style="max-width: 600px; background: transparent; border: none; box-shadow: none;">
+            <div class="modal-header" style="border: none; background: transparent; justify-content: flex-end;">
+                <button class="modal-close" id="image-modal-close"
+                    style="color: #fff; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border-radius: 50%;">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 0; text-align: center;">
+                <img id="proof-full-image" src="" alt="Payment Proof"
+                    style="max-width: 100%; max-height: 80vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Plan Modal -->
+    <div id="plan-modal" class="modal-overlay hidden" style="z-index: 9999;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="plan-modal-title">Create New Plan</h3>
+                <button class="modal-close" id="plan-modal-close" style="color: #fff;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="plan-form">
+                    <div class="form-group">
+                        <label class="form-label">Plan Name</label>
+                        <input type="text" id="plan-name" class="text-input" placeholder="e.g. Premium VIP" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price (USD)</label>
+                        <input type="number" id="plan-price" class="text-input" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Discount (%)</label>
+                        <input type="number" id="plan-discount" class="text-input" placeholder="e.g. 10 (Optional)"
+                            value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Duration</label>
+                        <select id="plan-duration" class="text-input"
+                            style="color: var(--text-primary); appearance: none;" required>
+                            <option value="7" style="background: var(--bg-card);">7 Days</option>
+                            <option value="15" style="background: var(--bg-card);">15 Days</option>
+                            <option value="30" style="background: var(--bg-card);">30 Days</option>
+                            <option value="Lifetime" style="background: var(--bg-card);">Lifetime</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Features (Comma separated)</label>
+                        <input type="text" id="plan-features" class="text-input"
+                            placeholder="Unlimited Signals, 95% Accuracy, Pro Support" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;">SAVE PLAN</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Wallet Modal -->
+    <div id="wallet-modal" class="modal-overlay hidden" style="z-index: 9999;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Add Wallet Account</h3>
+                <button class="modal-close" id="wallet-modal-close" style="color: #fff;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="wallet-form">
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select id="wallet-method" class="text-input"
+                            style="color: var(--text-primary); appearance: none;" required>
+                            <option value="Binance Pay" style="background: var(--bg-card);">Binance Pay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account Number / Address</label>
+                        <input type="text" id="wallet-address" class="text-input"
+                            placeholder="e.g. 017XXXXXXX or TYxx..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account Type (Optional)</label>
+                        <input type="text" id="wallet-type" class="text-input" placeholder="e.g. Personal / Merchant">
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;">ADD ACCOUNT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
